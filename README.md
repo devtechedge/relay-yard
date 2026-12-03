@@ -1,5 +1,7 @@
 # RELAY YARD
 
+[Live Demo](https://relay-yard-phi.vercel.app)
+
 Original procedural 3D night rail-freight shunting yard. No external 3D assets, no paid backend, no required environment variables, no secrets. Next.js App Router, React 19, TypeScript strict, React Three Fiber v9, Drei, Three.js 0.186, Zustand, Vitest, Playwright.
 
 ## What it does
@@ -24,7 +26,7 @@ Keyboard W forward, S reverse, Space brake, E couple, Q uncouple, R switch, C ca
 
 ## Vercel
 
-Create a new Vercel project for this repo. Framework nextjs, Node 22, npm ci, next build. No output standalone. No secrets. Production URL is not claimed here until alias READY and HTTP 200 are checked. Optional NEXT_PUBLIC_SITE_URL can set canonical metadata.
+Production alias `https://relay-yard-phi.vercel.app`, verified READY and HTTP 200. Framework nextjs, Node 22, npm ci, next build. No output standalone. No secrets. Optional NEXT_PUBLIC_SITE_URL can set canonical metadata.
 
 ## License
 

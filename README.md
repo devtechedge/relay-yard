@@ -1,33 +1,74 @@
 # RELAY YARD
 
-[Live Demo](https://relay-yard-phi.vercel.app)
+Original procedural 3D night rail-freight shunting yard.
 
-Original procedural 3D night rail-freight shunting yard. No external 3D assets, no paid backend, no required environment variables, no secrets. Next.js App Router, React 19, TypeScript strict, React Three Fiber v9, Drei, Three.js 0.186, Zustand, Vitest, Playwright.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://relay-yard-phi.vercel.app)
+[![CI](https://github.com/devtechedge/relay-yard/actions/workflows/ci.yml/badge.svg)](https://github.com/devtechedge/relay-yard/actions/workflows/ci.yml)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-## What it does
+## Live Demo
 
-RELAY YARD renders a seeded 480 m mountain-grade night yard in browser WebGL. The central subject is a compact shunting yard with inbound, hump, three sorting lanes, outbound, a shunter, freight cars, an elevated crane, sodium lights, rain-slick steel, concrete, fog, and contact shadows. Player actions are real: forward, reverse, brake, couple, uncouple, switch throwing, crane movement, recover, pause, reset, new seed, reduced motion, quality, and camera modes. Simulation is deterministic, fixed-step friendly, no NaN, no per-frame React state, and seeded from text.
+https://relay-yard-phi.vercel.app
 
-## Local run
+> Status: production alias READY, HTTP 200, no login, no persistent backend, no database, no accounts, no secrets. Client-side procedural app. Dark default with a day/night toggle. No external runtime assets. No benchmark score or human visual review is claimed.
 
-Requires Node 22. Use npm ci, then npm run dev. Production build is npm run build, then npm run start. npm run verify runs lint, typecheck, unit tests, and build. npm run test:e2e runs Playwright Chromium. npm run test:typecheck checks tests separately.
+## Screenshots
 
-## Architecture
+| Overview | Switch throwing |
+|---|---|
+| ![Overview](docs/screenshots/01-overview.png) | ![Switch throwing](docs/screenshots/02-primary-flow.png) |
 
-src/lib holds pure scene config, seeded randomness, and simulation. src/store holds Zustand state. src/components/scene holds procedural R3F scene. src/components holds HUD and controls. Client-only Canvas is lazy loaded with ssr false. Rendering is separate from pure logic. Geometry, materials, textures are procedural. No runtime network. No backend. No external env required.
+| Crane | Mobile |
+|---|---|
+| ![Crane](docs/screenshots/03-detail.png) | ![Mobile](docs/screenshots/04-mobile.png) |
 
-## Performance
+## Features
 
-Draw call budget 150, triangle budget 900k, DPR clamp 0.75 to 1.75, quality levels high balanced performance, 2048 or 1024 shadow map, PCFShadowMap, no realtime reflections, no huge textures, instanced cars, bounded scatter, reduced motion. First non-blank frame target 60 s. No numeric performance claim is made without measurement.
+- Original seeded 480 m procedural yard. No external assets, no backend.
+- Freight cars, shunter, crane, tracks, switches, sodium lights, fog, shadows, contact shadows.
+- Coupling, uncouple, switch throwing, crane movement, recover, scoring, reset, new seed.
+- Camera operator, chase, overview, crane, free. Keyboard, mouse, touch.
+- Reduced motion, quality, loading and WebGL fallback, no horizontal overflow target.
+- Day/night, print, overlay scrollbars, accessible labels, 320 px, 390x844.
+- Vitest, Playwright Chromium, axe, production smoke.
 
-## Accessibility
+## Tech Stack
 
-Keyboard W forward, S reverse, Space brake, E couple, Q uncouple, R switch, C camera, T crane, H help, P pause, N new seed. Buttons have labels and visible text. Touch targets 44 px. Safe areas, no horizontal overflow intent, reduced motion, focus styling, loading and error fallbacks.
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 15 App Router, React 19 |
+| 3D | React Three Fiber v9, Drei, Three.js 0.186, WebGL2 |
+| State | Zustand, pure deterministic simulation |
+| Language | TypeScript strict |
+| Hosting | Vercel, GitHub Actions CI |
+| Tests | Vitest, Playwright, axe, `npm audit` |
+| Data | None. localStorage only theme. |
+| Auth | None. |
+| License | MIT |
 
-## Vercel
+## Quick Start
 
-Production alias `https://relay-yard-phi.vercel.app`, verified READY and HTTP 200. Framework nextjs, Node 22, npm ci, next build. No output standalone. No secrets. Optional NEXT_PUBLIC_SITE_URL can set canonical metadata.
+```bash
+npm ci
+npm run dev
+npm run verify
+npm run test:e2e
+npm run test:typecheck
+npm audit --omit=dev
+```
+
+Node 22. No environment variables required. Optional `NEXT_PUBLIC_SITE_URL` can set canonical metadata. No secrets.
 
 ## License
 
-MIT. See LICENSE.
+MIT. See [LICENSE](LICENSE).
+
+## Security
+
+See [SECURITY.md](SECURITY.md). No secrets. Public app. No backend. No payments.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). `main` protected. No em dash. No secrets.

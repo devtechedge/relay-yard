@@ -1,0 +1,13 @@
+name: Feature request
+description: Suggest an improvement
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem, description: What is hard or missing }
+    validations: { required: true }
+  - type: textarea
+    id: solution
+    attributes: { label: Proposal, description: Concrete solution }
+  - type: textarea
+    id: acceptance
+    attributes: { label: Acceptance, description: Observable acceptance criteria }

@@ -48,6 +48,7 @@ export function RelayYardApp() {
 
   return (
     <main className="app-shell">
+      <h1 className="sr-only">RELAY YARD</h1>
       <section className="scene-shell" aria-label="RELAY YARD 3D scene">
         <YardScene />
         <div className="scene-overlay"><Hud /></div>

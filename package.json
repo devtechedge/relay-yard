@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "verify": "npm-run-all lint typecheck test build",
-    "test:typecheck": "tsc --noEmit -p tsconfig.test.json"
+    "test:typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "screenshots": "node scripts/capture-screenshots.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -25,6 +26,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14",
     "@eslint/eslintrc": "^3",
     "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^8.0.0",

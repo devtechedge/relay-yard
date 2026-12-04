@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
+import { ThemeProvider, ThemeToggle } from "@/components/ThemeProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,5 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head><Script src="/theme-boot.js" strategy="beforeInteractive" /></head>
+      <body><ThemeProvider><ThemeToggle />{children}</ThemeProvider></body>
+    </html>
+  );
 }

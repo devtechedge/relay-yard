@@ -23,9 +23,12 @@ export function RelayYardApp() {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.repeat) return;
+      if (event.target instanceof HTMLElement && ["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) return;
       const key = event.key.toLowerCase();
+      if (key === "arrowup" || key === "arrowdown" || key === " ") event.preventDefault();
       if (key === "w" || key === "arrowup") issueCommand({ type: "setThrottle", value: 1 });
       if (key === "s" || key === "arrowdown") issueCommand({ type: "setThrottle", value: -1 });
+      if (key === "x") issueCommand({ type: "stop" });
       if (key === " ") issueCommand({ type: "brake", value: true });
       if (key === "e") issueCommand({ type: "couple" });
       if (key === "q") issueCommand({ type: "uncouple" });
@@ -38,7 +41,6 @@ export function RelayYardApp() {
     }
     function onKeyUp(event: KeyboardEvent) {
       const key = event.key.toLowerCase();
-      if (key === "w" || key === "s" || key === "arrowup" || key === "arrowdown") issueCommand({ type: "setThrottle", value: 0 });
       if (key === " ") issueCommand({ type: "brake", value: false });
     }
     window.addEventListener("keydown", onKeyDown);

@@ -70,6 +70,7 @@ export type Simulation = {
 
 export type Command =
   | { type: "setThrottle"; value: number }
+  | { type: "stop" }
   | { type: "brake"; value: boolean }
   | { type: "couple" }
   | { type: "uncouple" }
@@ -137,6 +138,7 @@ function scoreCoupling(score: Score): Score {
 export function applyCommand(sim: Simulation, command: Command): Simulation {
   if (command.type === "reset") return createInitialSimulation(command.seed ?? sim.seed);
   if (command.type === "setThrottle") return { ...sim, shunter: { ...sim.shunter, throttle: clamp(command.value, -1, 1) } };
+  if (command.type === "stop") return { ...sim, shunter: { ...sim.shunter, throttle: 0, speed: 0, braking: false } };
   if (command.type === "brake") return { ...sim, shunter: { ...sim.shunter, braking: command.value } };
   if (command.type === "throwSwitch") {
     const current = sim.switches[command.id];

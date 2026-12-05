@@ -28,8 +28,8 @@ https://relay-yard-phi.vercel.app
 
 - Original seeded 480 m procedural yard. No external assets, no backend.
 - Freight cars, shunter, crane, tracks, switches, sodium lights, fog, shadows, contact shadows.
-- Coupling, uncouple, switch throwing, crane movement, recover, scoring, reset, new seed.
-- Camera operator, chase, overview, crane, free. Keyboard, mouse, touch.
+- Latched Forward and Reverse notches, Stop, hold Brake, coupling, uncouple, switch throwing, crane movement, recover, scoring, reset, new seed.
+- Camera operator and chase follow the shunter, overview frames the yard, crane follows the hook, free orbits. Keyboard, mouse, touch.
 - Reduced motion, quality, loading and WebGL fallback, no horizontal overflow target.
 - Day/night, print, overlay scrollbars, accessible labels, 320 px, 390x844.
 - Vitest, Playwright Chromium, axe, production smoke.

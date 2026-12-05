@@ -17,13 +17,15 @@ export function Controls() {
   const helpOpen = useYardStore((state) => state.helpOpen);
   const setHelpOpen = useYardStore((state) => state.setHelpOpen);
   const resetSeed = useYardStore((state) => state.resetSeed);
+  const throttle = useYardStore((state) => state.snapshot.shunter.throttle);
 
   return (
     <aside className="controls" aria-label="Relay Yard controls">
       <div className="button-row">
-        <button type="button" aria-label="Forward" onPointerDown={() => issueCommand({ type: "setThrottle", value: 1 })} onPointerUp={() => issueCommand({ type: "setThrottle", value: 0 })} onPointerLeave={() => issueCommand({ type: "setThrottle", value: 0 })}>Forward</button>
-        <button type="button" aria-label="Reverse" onPointerDown={() => issueCommand({ type: "setThrottle", value: -1 })} onPointerUp={() => issueCommand({ type: "setThrottle", value: 0 })} onPointerLeave={() => issueCommand({ type: "setThrottle", value: 0 })}>Reverse</button>
-        <button type="button" aria-label="Brake" onPointerDown={() => issueCommand({ type: "brake", value: true })} onPointerUp={() => issueCommand({ type: "brake", value: false })} onPointerLeave={() => issueCommand({ type: "brake", value: false })}>Brake</button>
+        <button type="button" aria-label="Forward" aria-pressed={throttle > 0} onClick={() => issueCommand({ type: "setThrottle", value: 1 })}>Forward</button>
+        <button type="button" aria-label="Reverse" aria-pressed={throttle < 0} onClick={() => issueCommand({ type: "setThrottle", value: -1 })}>Reverse</button>
+        <button type="button" aria-label="Stop" onClick={() => issueCommand({ type: "stop" })}>Stop</button>
+        <button type="button" aria-label="Brake" onPointerDown={() => issueCommand({ type: "brake", value: true })} onPointerUp={() => issueCommand({ type: "brake", value: false })} onPointerLeave={() => issueCommand({ type: "brake", value: false })} onPointerCancel={() => issueCommand({ type: "brake", value: false })}>Brake</button>
       </div>
       <div className="button-row">
         <button type="button" aria-label="Couple" onClick={() => issueCommand({ type: "couple" })}>Couple</button>
@@ -51,7 +53,7 @@ export function Controls() {
       </div>
       <label className="check"><input type="checkbox" checked={reducedMotion} onChange={(event) => setReducedMotion(event.target.checked)} /> Reduced motion</label>
       <label>Quality <select value={quality} onChange={(event) => setQuality(event.target.value as "high" | "balanced" | "performance")}><option value="high">high</option><option value="balanced">balanced</option><option value="performance">performance</option></select></label>
-      {helpOpen ? <div className="help"><h2>Controls</h2><p>W forward. S reverse. Space brake. E couple. Q uncouple. R throw hump switch. C camera. T crane control. H help. P pause. N new seed. Every button changes real state.</p></div> : null}
+      {helpOpen ? <div className="help"><h2>Controls</h2><p>W forward notch. S reverse notch. X stop. Space brake. E couple. Q uncouple. R throw hump switch. C camera. T crane control. H help. P pause. N new seed. Every button changes real state.</p></div> : null}
     </aside>
   );
 }

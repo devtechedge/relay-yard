@@ -11,9 +11,9 @@ export function CameraRig({ mode, reducedMotion, simRef }: Props) {
   const { camera } = useThree();
   const initial = simRef.current.shunter;
   const initialLane = TRACKS[initial.trackId]?.lane ?? 0;
-  const target = useRef(new THREE.Vector3(initial.position + 4, 1.3, initialLane));
-  const desiredPosition = useRef(new THREE.Vector3(initial.position + 10, 7.5, initialLane + 12));
-  const desiredTarget = useRef(new THREE.Vector3(initial.position + 4, 1.3, initialLane));
+  const target = useRef(new THREE.Vector3(initial.position + 45, 0, initialLane - 4));
+  const desiredPosition = useRef(new THREE.Vector3(initial.position - 30, 40, initialLane + 28));
+  const desiredTarget = useRef(new THREE.Vector3(initial.position + 45, 0, initialLane - 4));
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
   const shunterPosition = useRef(new THREE.Vector3());
 
@@ -45,8 +45,8 @@ export function CameraRig({ mode, reducedMotion, simRef }: Props) {
       desiredPosition.current.set(shunter.position - 13, 5.5, lane + 7);
       desiredTarget.current.set(shunter.position + 2, 1.2, lane);
     } else {
-      desiredPosition.current.set(shunter.position + 10, 7.5, lane + 12);
-      desiredTarget.current.set(shunter.position + 4, 1.3, lane);
+      desiredPosition.current.set(shunter.position - 30, 40, lane + 28);
+      desiredTarget.current.set(shunter.position + 45, 0, lane - 4);
     }
     const speed = reducedMotion ? 1 : Math.min(1, delta * 3);
     camera.position.lerp(desiredPosition.current, speed);

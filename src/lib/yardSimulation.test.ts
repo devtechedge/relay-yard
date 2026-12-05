@@ -50,6 +50,16 @@ describe("yard simulation", () => {
     expect(applyCommand(sim, { type: "couple" }).shunter.coupledCarIds).toEqual([]);
   });
 
+  it("latches throttle and stops on command", () => {
+    let sim = applyCommand(createInitialSimulation("test"), { type: "setThrottle", value: 1 });
+    for (let i = 0; i < 120; i += 1) sim = tickSimulation(sim, 1 / 60);
+    expect(sim.shunter.speed).toBeGreaterThan(0);
+    expect(sim.shunter.position).toBeGreaterThan(-172);
+    const stopped = applyCommand(sim, { type: "stop" });
+    expect(stopped.shunter.speed).toBe(0);
+    expect(stopped.shunter.throttle).toBe(0);
+  });
+
   it("resets to seed", () => {
     const changed = applyCommand(createInitialSimulation("a"), { type: "setThrottle", value: 1 });
     const reset = applyCommand(changed, { type: "reset", seed: "b" });

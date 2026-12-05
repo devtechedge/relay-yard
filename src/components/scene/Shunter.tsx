@@ -21,7 +21,7 @@ export function Shunter({ simRef }: Props) {
   });
 
   return (
-    <group ref={groupRef}>
+    <group ref={groupRef} position={[simRef.current.shunter.position, 0.85, TRACKS[simRef.current.shunter.trackId]?.lane ?? 0]}>
       <mesh castShadow receiveShadow>
         <boxGeometry args={[7.2, 2.4, 3.0]} />
         <meshStandardMaterial color={PALETTE.signalAmber} metalness={0.25} roughness={0.45} />

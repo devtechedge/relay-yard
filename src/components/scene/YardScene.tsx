@@ -77,7 +77,7 @@ function SceneContent({ simRef }: { simRef: { current: Simulation } }) {
       <Crane simRef={simRef} />
       <ContactShadows position={[0, 0.03, 0]} opacity={0.45} scale={220} blur={2.2} far={40} frames={1} />
       <SimulationRunner simRef={simRef} />
-      <CameraRig mode={cameraMode} reducedMotion={reducedMotion} />
+      <CameraRig mode={cameraMode} reducedMotion={reducedMotion} simRef={simRef} />
     </>
   );
 }
